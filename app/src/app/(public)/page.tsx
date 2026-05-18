@@ -65,9 +65,30 @@ const plans = [
   },
 ];
 
+const whyUs = [
+  {
+    title: "Limitless Data",
+    description:
+      "With FroNet, you can use limitless data without worrying about exceeding your data cap or facing unexpected charges.",
+  },
+  {
+    title: "Faster Speeds",
+    description:
+      "With your dedicated bandwidth, you get to enjoy fast download and upload speeds for a great browsing experience.",
+  },
+  {
+    title: "Reliable Connections",
+    description:
+      "FroNet offers stable and consistent connections, void of constant hassles of finding a right spot.",
+  },
+  {
+    title: "Fixed Rate",
+    description:
+      "Enjoy peace of mind with our fixed-rate plans, designed to fit your budget without hidden fees.",
+  },
+];
 
 export default function LandingPage() {
-  
   const [active, setActive] = useState(0);
 
   function prev() {
@@ -78,209 +99,178 @@ export default function LandingPage() {
     setActive((i) => (i === testimonials.length - 1 ? 0 : i + 1));
   }
 
-
   return (
     <>
-
       {/* HERO */}
-      <section className="flex flex-col items-left justify-center px-6 py-24 gap-6">
-        <h1 className="text-5xl font-bold tracking-tight max-w-2xl">
-          Unlimited, high-speed internet wherever you are.
+      <section className="flex flex-col justify-center px-8 sm:px-16 py-24 gap-8 border-b border-foreground/10">
+      
+        <h1 className="text-6xl sm:text-6xl font-bold uppercase leading-none max-w-6xl">
+          Unlimited, High-Speed Internet.<br></br>Wherever You Are.
         </h1>
-        <p className="text-lg text-foreground/60 italic max-w-xl">
-          Reliable WiFi for offices, hostels and residences.
-        </p>
-        <div className="flex gap-4 mt-4">
+
+        <div>
           <a
             href="/signup"
-            className="bg-brand text-white px-6 py-3 rounded-md font-medium hover:opacity-90"
+            className="inline-block bg-brand text-foreground px-8 py-4 font-semibold uppercase tracking-widest text-sm hover:ring-2 hover:ring-foreground transition-ring"
           >
             Get Connected
           </a>
         </div>
+
       </section>
 
-      {/* SPONSORS */}
-      <section className="py-20 px-6 border-t">
-        <div className="max-w-5xl mx-auto flex flex-col items-center gap-10">
-          <p
-            style={{ fontFamily: "var(--font-manrope)" }}
-            className="text-xs tracking-widest uppercase text-foreground/40 text-center"
-          >
-            — Our Partners &amp; Sponsors —
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-10">
-            {partners.map((partner) => (
-              <div key={partner.name} className="w-24 h-12 relative grayscale opacity-50 hover:opacity-100 hover:grayscale-0 transition-all">
-                <img
-                  src={partner.logo}
-                  alt={partner.name}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            ))}
-          </div>
+      {/* PARTNERS & SPONSORS */}
+      <section className="py-16 px-8 sm:px-16 border-b border-foreground/10">
+
+        <p className="text-s text-center tracking-widest uppercase text-brand mb-10">
+          Our Partners &amp; Sponsors
+        </p>
+
+        <div className="flex flex-wrap items-center gap-10">
+          {partners.map((partner) => (
+            <div
+              key={partner.name}
+              className="w-24 h-12 grayscale opacity-40 hover:opacity-100 hover:grayscale-0 transition-all"
+            >
+              <img
+                src={partner.logo}
+                alt={partner.name}
+                className="w-full h-full object-contain"
+              />
+            </div>
+          ))}
         </div>
+
       </section>
 
       {/* WHY US */}
-      <section>
-        <h2>
-          Why FroNet?
-        </h2>
-        <p>Here are some reasons why our internet service is just what you need:</p>
-        {/* LIST */}
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full list-none">
-          <li className="border rounded-lg px-6 py-8 flex flex-col gap-3 bg-background">
-            <h3 style={{ fontFamily: "var(--font-manrope)" }} className="font-bold uppercase tracking-wide">
-              Limitless Data
-            </h3>
-            <p className="text-foreground/60 text-sm leading-relaxed">
-              With FroNet, you can use limitless data without worrying about exceeding your data cap or facing unexpected charges.
-            </p>
-          </li>
-          <li className="border rounded-lg px-6 py-8 flex flex-col gap-3 bg-background">
-            <h3 style={{ fontFamily: "var(--font-manrope)" }} className="font-bold uppercase tracking-wide">
-              Faster Speeds
-            </h3>
-            <p className="text-foreground/60 text-sm leading-relaxed">
-              With your dedicated bandwidth, you get to enjoy fast download and upload speeds for a great browsing experience.
-            </p>
-          </li>
-          <li className="border rounded-lg px-6 py-8 flex flex-col gap-3 bg-background">
-            <h3 style={{ fontFamily: "var(--font-manrope)" }} className="font-bold uppercase tracking-wide">
-              Reliable Connections
-            </h3>
-            <p className="text-foreground/60 text-sm leading-relaxed">
-              FroNet offers stable and consistent connections, void of constant hassles of finding a right spot.
-            </p>
-          </li>
-          <li className="border rounded-lg px-6 py-8 flex flex-col gap-3 bg-background">
-            <h3 style={{ fontFamily: "var(--font-manrope)" }} className="font-bold uppercase tracking-wide">
-              Fixed Rate
-            </h3>
-            <p className="text-foreground/60 text-sm leading-relaxed">
-              Enjoy peace of mind with our fixed-rate plans, designed to fit your budget without hidden fees.
-            </p>
-          </li>
+      <section className="py-24 px-8 sm:px-16 border-b border-foreground/10">
+          
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 list-none">
+          {whyUs.map((item) => (
+            <li
+              key={item.title}
+              className="bg-foreground/5 px-8 py-10 flex flex-col gap-3"
+            >
+              <h3 className="uppercase tracking-widest text-lg text-brand">
+                {item.title}
+              </h3>
+              <p className="text-foreground/70 text-base leading-relaxed">
+                {item.description}
+              </p>
+            </li>
+          ))}
         </ul>
+
       </section>
 
       {/* HOW IT WORKS */}
-      <section>
-        <div>
-          <h2>
-            How It Works
-          </h2>
-          <p>Frequently Asked Questions</p>
+      <section className="py-24 px-8 sm:px-16 border-b border-foreground/10">
+        <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-3 max-w-xl">
+            <h2 className="text-4xl sm:text-5xl font-bold uppercase leading-tight">
+              How It Works
+            </h2>
           </div>
-        <div>
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full list-none">
-            <li className="border rounded-lg px-6 py-8 flex flex-col gap-3 bg-background">
-              <span style={{ fontFamily: "var(--font-manrope)" }} className="text-brand font-bold text-sm uppercase tracking-widest">
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-foreground/40 border border-foreground/10 list-none">
+            <li className="bg-background px-8 py-10 flex flex-col gap-4 hover:bg-foreground/1 transition-colors">
+              <span className="text-brand font-bold text-xs uppercase tracking-widest">
                 Step 01
               </span>
-              <h3 style={{ fontFamily: "var(--font-manrope)" }} className="font-bold uppercase tracking-wide">
+              <h3 className="font-bold uppercase tracking-wide">
                 Select a Plan
               </h3>
-              <p className="text-foreground/60 text-sm leading-relaxed">
-                Pick the plan that works for you. If it&apos;s not available where you are
-                yet, you can{" "}
-                <a href="/request-location" className="text-brand hover:underline">
+              <p className="text-foreground/70 text-base leading-relaxed">
+                Pick the plan that works for you. If it&apos;s not available
+                where you are yet, you can{" "}
+                <a
+                  href="/request-location"
+                  className="text-brand hover:underline"
+                >
                   request FroNet at your location
                 </a>{" "}
                 and our team will get to you within 2 business days.
               </p>
             </li>
-
-            <li className="border rounded-lg px-6 py-8 flex flex-col gap-3 bg-background">
-              <span style={{ fontFamily: "var(--font-manrope)" }} className="text-brand font-bold text-sm uppercase tracking-widest">
+            <li className="bg-background px-8 py-10 flex flex-col gap-4 hover:bg-foreground/[0.03] transition-colors">
+              <span className="text-brand font-bold text-xs uppercase tracking-widest">
                 Step 02
               </span>
-              <h3 style={{ fontFamily: "var(--font-manrope)" }} className="font-bold uppercase tracking-wide">
+              <h3 className="font-bold uppercase tracking-wide">
                 We Handle the Setup
               </h3>
-              <p className="text-foreground/60 text-sm leading-relaxed">
+              <p className="text-foreground/70 text-base leading-relaxed">
                 Get connected instantly after payment. If you&apos;ve booked an
-                installation, our technicians will visit your location to set up your
-                connection. Most installations are completed in under an hour and are
-                completely free.
+                installation, our technicians will visit your location to set up
+                your connection. Most installations are completed in under an
+                hour and are completely free.
               </p>
             </li>
-
-            <li className="border rounded-lg px-6 py-8 flex flex-col gap-3 bg-background">
-              <span style={{ fontFamily: "var(--font-manrope)" }} className="text-brand font-bold text-sm uppercase tracking-widest">
+            <li className="bg-background px-8 py-10 flex flex-col gap-4 hover:bg-foreground/[0.03] transition-colors">
+              <span className="text-brand font-bold text-xs uppercase tracking-widest">
                 Step 03
               </span>
-              <h3 style={{ fontFamily: "var(--font-manrope)" }} className="font-bold uppercase tracking-wide">
+              <h3 className="font-bold uppercase tracking-wide">
                 Stay Connected
               </h3>
-              <p className="text-foreground/60 text-sm leading-relaxed">
-                Browse without limits. Enjoy uninterrupted work and play. If you have any
-                suggestions for improvements, our support team is one call away.
+              <p className="text-foreground/70 text-base leading-relaxed">
+                Browse without limits. Enjoy uninterrupted work and play. If
+                you have any suggestions for improvements, our support team is
+                one call away.
               </p>
             </li>
           </ul>
         </div>
       </section>
-      
-      <section className="py-24 px-6 border-t">
-        <div className="max-w-5xl mx-auto flex flex-col items-center gap-12">
 
-          {/* HEADING */}
-          <div className="text-center flex flex-col gap-3">
-            <h2
-              style={{ fontFamily: "var(--font-manrope)" }}
-              className="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight"
-            >
-              Bundle Plans
+      {/* PRICING */}
+      <section className="py-24 px-8 sm:px-16 border-b border-foreground/10">
+        <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-3 max-w-xl">
+
+            <h2 className="text-4xl sm:text-5xl font-bold uppercase leading-tight">
+              Plans
             </h2>
-            <p className="text-foreground/60">
+            <p className="text-foreground/70">
               Choose from our range of flexible plans designed for you
             </p>
           </div>
-
-          {/* CARDS */}
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full list-none">
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 list-none">
             {plans.map((plan) => (
               <li
                 key={plan.name}
-                className="border rounded-lg px-6 py-8 flex flex-col gap-6 bg-background"
+                className="border border-foreground/20 px-8 py-10 flex flex-col gap-6 hover:border-brand/40 transition-colors"
               >
-                {/* PLAN NAME */}
-                <div className="text-center flex flex-col gap-1">
-                  <h3
-                    style={{ fontFamily: "var(--font-manrope)" }}
-                    className="font-bold text-lg"
-                  >
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-bold text-lg">
                     {plan.name}
                   </h3>
-                  <p className="text-foreground/50 text-sm">{plan.tagline}</p>
+                  <p className="text-foreground/70 text-sm">{plan.tagline}</p>
                 </div>
-
-                {/* TIERS OR FEATURES */}
                 <div className="flex flex-col gap-3 flex-1">
                   {plan.comingSoon && plan.features ? (
-                    <>
-                      {plan.features.map((feature) => (
-                        <div
-                          key={feature}
-                          className="flex items-center justify-center border-b border-foreground/10 py-3 text-sm"
-                        >
-                          {feature}
-                        </div>
-                      ))}
-                    </>
+                    plan.features.map((feature) => (
+                      <div
+                        key={feature}
+                        className="flex items-center border-b border-foreground/10 py-3 text-sm text-foreground/70"
+                      >
+                        {feature}
+                      </div>
+                    ))
                   ) : (
                     plan.tiers?.map((tier) => (
                       <div
                         key={tier.label}
-                        className="flex items-center justify-between border-b border-foreground/10 py-3"
+                        className="flex items-center justify-between border-b border-foreground/20 py-3"
                       >
-                        <span className="text-sm">{tier.label}</span>
-                        <span style={{ fontFamily: "var(--font-manrope)" }} className="font-bold text-sm">
+                        <span className="text-sm text-foreground/70">
+                          {tier.label}
+                        </span>
+                        <span
+                          className="font-bold text-sm"
+                        >
                           NGN {tier.price}{" "}
-                          <span className="text-foreground/40 font-normal">
+                          <span className="text-foreground/70 font-normal">
                             /{tier.period}
                           </span>
                         </span>
@@ -288,16 +278,14 @@ export default function LandingPage() {
                     ))
                   )}
                 </div>
-
-                {/* CTA */}
                 {plan.comingSoon ? (
-                  <p className="text-center text-sm text-foreground/30 py-2">
+                  <p className="text-sm text-foreground/40 uppercase tracking-widest">
                     Coming Soon
                   </p>
                 ) : (
                   <a
                     href="/signup"
-                    className="bg-brand text-white text-sm font-medium text-center py-3 rounded-md hover:opacity-90"
+                    className="bg-brand text-background text-sm font-semibold text-center py-3 uppercase tracking-widest hover:text-foreground"
                   >
                     Get Started
                   </a>
@@ -305,98 +293,83 @@ export default function LandingPage() {
               </li>
             ))}
           </ul>
-
         </div>
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-24 px-6 border-t">
-        <div className="max-w-3xl mx-auto flex flex-col items-center gap-12">
-          <div className="text-center flex flex-col gap-3">
-            <p
-              style={{ fontFamily: "var(--font-manrope)" }}
-              className="text-xs tracking-widest uppercase text-brand"
-            >
-              — Testimonials —
+      <section className="py-24 px-8 sm:px-16 border-b border-foreground/10">
+        <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-3 max-w-xl">
+            <p className="text-brand text-base tracking-widest uppercase">
+              Testimonials
             </p>
-            <h2
-              style={{ fontFamily: "var(--font-manrope)" }}
-              className="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight"
-            >
-              Reviews from our customers
+            <h2 className="text-4xl sm:text-5xl font-bold uppercase leading-tight">
+              Reviews From Our Customers
             </h2>
           </div>
 
           {/* CAROUSEL */}
-          <div className="w-full border rounded-lg px-8 py-10 flex flex-col gap-6 bg-background text-center">
-            <p className="text-foreground/70 text-base leading-relaxed italic">
+          <div className="border border-foreground/20 px-10 py-12 flex flex-col gap-8 max-w-3xl">
+            <p className="text-foreground/80 text-lg leading-relaxed italic">
               &ldquo;{testimonials[active].quote}&rdquo;
             </p>
-            <div>
-              <p
-                style={{ fontFamily: "var(--font-manrope)" }}
-                className="font-bold"
-              >
-                {testimonials[active].name}
-              </p>
-              <p className="text-sm text-foreground/50">
-                {testimonials[active].role}
-              </p>
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="font-bold text-sm" >
+                  {testimonials[active].name}
+                </p>
+                <p className="text-xs text-foreground/70 mt-0.5">
+                  {testimonials[active].role}
+                </p>
+              </div>
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={prev}
+                  className="border border-foreground/20 w-10 h-10 flex items-center justify-center hover:border-brand hover:text-brand transition-colors text-foreground/60"
+                >
+                  ←
+                </button>
+                <button
+                  onClick={next}
+                  className="border border-foreground/20 w-10 h-10 flex items-center justify-center hover:border-brand hover:text-brand transition-colors text-foreground/60"
+                >
+                  →
+                </button>
+              </div>
             </div>
-          </div>
-
-          {/* CONTROLS */}
-          <div className="flex items-center gap-6">
-            <button
-              onClick={prev}
-              className="border rounded-full w-10 h-10 flex items-center justify-center hover:bg-foreground/5 text-foreground/60"
-            >
-              ←
-            </button>
+            {/* DOTS */}
             <div className="flex gap-2">
               {testimonials.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setActive(i)}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    i === active ? "bg-brand w-4" : "bg-foreground/20"
+                  className={`h-0.5 transition-all ${
+                    i === active ? "bg-brand w-8" : "bg-foreground/20 w-4"
                   }`}
                 />
               ))}
             </div>
-            <button
-              onClick={next}
-              className="border rounded-full w-10 h-10 flex items-center justify-center hover:bg-foreground/5 text-foreground/60"
-            >
-              →
-            </button>
           </div>
-
         </div>
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-24 px-6 border-t bg-foreground/3">
-        <div className="max-w-2xl mx-auto flex flex-col items-center text-center gap-6">
-          <h2
-            style={{ fontFamily: "var(--font-manrope)" }}
-            className="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight"
-          >
-            Ready to Get Connected?
-          </h2>
-          <p className="text-foreground/60 max-w-lg">
-            Join hundreds of homes, hostels, and businesses already enjoying
-            unlimited, fixed-rate broadband with FroNet.
-          </p>
-          <a
-            href="/signup"
-            className="bg-brand text-white px-8 py-4 rounded-md font-semibold text-lg hover:opacity-90 uppercase tracking-wide"
-          >
-            Get Connected
-          </a>
+      <section className="py-24 px-8 sm:px-16">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
+          <div className="flex flex-col gap-4 sm:items-end">
+            <p className="text-foreground/70 max-w-sm sm:text-right">
+              Join hundreds of homes, hostels, and businesses already enjoying
+              unlimited, fixed-rate broadband with FroNet.
+            </p>
+            <a
+              href="/signup"
+              className="inline-block bg-brand text-background px-8 py-4 font-bold uppercase tracking-widest text-sm hover:opacity-90 transition-opacity"
+            >
+              Get Connected
+            </a>
+          </div>
         </div>
       </section>
-
     </>
   );
 }
