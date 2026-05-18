@@ -102,9 +102,9 @@ export default function LandingPage() {
   return (
     <>
       {/* HERO */}
-      <section className="flex flex-col justify-center px-8 sm:px-16 py-24 gap-8 border-b border-foreground/10">
+      <section className="flex flex-col justify-center px-4 sm:px-16 py-24 gap-8 border-b border-foreground/10">
       
-        <h1 className="text-6xl sm:text-6xl font-bold uppercase leading-none max-w-6xl">
+        <h1 className="text-4xl sm:text-6xl font-bold uppercase leading-none max-w-6xl">
           Unlimited, High-Speed Internet.<br></br>Wherever You Are.
         </h1>
 
@@ -126,7 +126,7 @@ export default function LandingPage() {
           Our Partners &amp; Sponsors
         </p>
 
-        <div className="flex flex-wrap items-center gap-10">
+        <div className="flex items-center gap-10">
           {partners.map((partner) => (
             <div
               key={partner.name}
@@ -144,13 +144,13 @@ export default function LandingPage() {
       </section>
 
       {/* WHY US */}
-      <section className="py-24 px-8 sm:px-16 border-b border-foreground/10">
+      <section className="py-12 sm:py-24 px-4 sm:px-16 border-b border-foreground/10">
           
           <div className="flex flex-col gap-3">
             <p className="text-brand text-base tracking-widest uppercase">
               The Fronet Experience
             </p>
-            <h2 className="text-4xl font-semibold uppercase leading-tight mb-10">
+            <h2 className="text-3xl sm:text-4xl font-semibold uppercase leading-tight mb-10">
               Features
             </h2>
           </div>
@@ -174,21 +174,21 @@ export default function LandingPage() {
       </section>
 
       {/* PRICING */}
-      <section className="py-24 px-8 sm:px-16 border-b border-foreground/10">
+      <section className="py-12 sm:py-24 px-4 sm:px-16 border-b border-foreground/10">
         <div className="flex flex-col gap-12">
           <div className="flex flex-col gap-3 max-w-xl">
             <p className="text-brand text-base tracking-widest uppercase">
               Packages
             </p>
-            <h2 className="text-4xl font-semibold uppercase leading-tight">
-              Bundle Plans
+            <h2 className="text-3xl sm:text-4xl font-semibold uppercase leading-tight">
+              Available Plans
             </h2>
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 list-none">
             {plans.map((plan) => (
               <li
                 key={plan.name}
-                className="border border-foreground/20 px-8 py-10 flex flex-col gap-6 hover:border-brand/40 transition-colors"
+                className="border border-foreground/20 p-4 sm:px-8 sm:py-10 flex flex-col gap-6 hover:border-brand/40 transition-colors"
               >
                 <div className="flex flex-col gap-1">
                   <h3 className="font-bold text-lg">
@@ -218,7 +218,7 @@ export default function LandingPage() {
                         <span
                           className="font-bold text-sm"
                         >
-                          NGN {tier.price}{" "}
+                          ₦{tier.price}{" "}
                           <span className="text-foreground/70 font-normal">
                             /{tier.period}
                           </span>
@@ -234,7 +234,7 @@ export default function LandingPage() {
                 ) : (
                 <a
                 href="/signup"
-                className="inline-block bg-brand text-foreground text-center px-8 py-4 font-semibold uppercase tracking-widest text-sm hover:ring-1 hover:ring-foreground transition-ring"
+                className="inline-block bg-brand text-foreground text-center px-2 py-2 sm:px-8 sm:py-4 font-semibold uppercase tracking-widest text-sm hover:ring-1 hover:ring-foreground transition-ring"
               >
                 Get Connected
               </a>
@@ -246,13 +246,13 @@ export default function LandingPage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-24 px-8 sm:px-16 border-b border-foreground/10">
+      <section className="py-12 sm:py-24 px-4 sm:px-16 border-b border-foreground/10">
         <div className="flex flex-col gap-12">
           <div className="flex flex-col gap-3 max-w-xl">
             <p className="text-brand text-base tracking-widest uppercase">
               Testimonials
             </p>
-            <h2 className="text-4xl font-semibold uppercase leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold uppercase leading-tight">
               Reviews From Our Customers
             </h2>
           </div>
@@ -261,7 +261,7 @@ export default function LandingPage() {
             {testimonials.map((t) => (
               <li
                 key={t.name}
-                className="bg-background px-8 py-10 flex flex-col gap-6 hover:bg-foreground/3 transition-colors"
+                className="bg-background p-6 sm:px-8 sm:py-10 flex flex-col gap-6 hover:bg-foreground/3 transition-colors"
               >
                 <p className="text-foreground/80 text-md leading-relaxed italic flex-1">
                   &ldquo;{t.quote}&rdquo;
@@ -278,9 +278,9 @@ export default function LandingPage() {
       </section>
 
 {/* FINAL CTA */}
-<section className="py-24 px-8 sm:px-16">
+<section className="py-12 sm:py-24 px-4 sm:px-16">
   <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
-    <h2 className="text-5xl font-semibold uppercase leading-none max-w-2xl italic">
+    <h2 className="text-3xl sm:text-5xl font-bold uppercase leading-none italic">
       Ready to<br></br>Get Connected?
     </h2>
     <div className="flex flex-col gap-4 sm:items-end">
@@ -290,7 +290,7 @@ export default function LandingPage() {
       </p>
       <a
         href="/signup"
-        className="text-xs uppercase tracking-widest bg-brand text-foreground px-8 py-4 font-semibold hover:ring-1 hover:ring-foreground "
+        className="text-xs uppercase tracking-widest bg-brand text-foreground px-8 py-4 font-semibold hover:ring-1 hover:ring-foreground text-center"
       >
         Get Connected
       </a>

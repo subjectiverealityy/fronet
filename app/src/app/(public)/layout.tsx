@@ -5,14 +5,14 @@ export default function PublicLayout({
 }) {
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b border-foreground/10 px-8 sm:px-16 py-5 flex items-center justify-between sticky top-0 bg-background/90 backdrop-blur-sm z-50">
+      <header className="border-b border-foreground/10 px-4 sm:px-16 py-5 flex items-center justify-between sticky top-0 bg-background/90 backdrop-blur-sm z-50">
         <span
           style={{ fontFamily: "var(--font-manrope)" }}
-          className="font-extrabold text-lg tracking-widest uppercase text-foreground"
+          className="font-bold text-lg tracking-widest uppercase text-foreground"
         >
           FroNet
         </span>
-        <nav className="flex items-center gap-8">
+        <nav className="flex items-center gap-2 sm:gap-8">
           <a
             href="/login"
             className="text-xs uppercase tracking-widest text-foreground/50 hover:text-foreground transition-colors"
@@ -21,9 +21,9 @@ export default function PublicLayout({
           </a>
           <a
              href="/signup"
-             className="text-xs uppercase tracking-widest bg-brand text-foreground px-5 py-2.5 font-semibold hover:ring-1 hover:ring-foreground "
+             className="text-xs text-center uppercase tracking-widest bg-brand text-foreground p-1 sm:px-5 sm:py-2.5 hover:ring-1 hover:ring-foreground "
           >
-             Get Connected
+            Sign Up
          </a>
         </nav>
       </header>
@@ -32,7 +32,7 @@ export default function PublicLayout({
 
       <footer className="border-t border-foreground/10">
         {/* TOP ROW */}
-        <div className="px-8 sm:px-16 py-6 flex items-center justify-between border-b border-foreground/10">
+        <div className="px-8 sm:px-16 py-6 flex items-center justify-between border-b border-foreground/10 gap-2">
           <span
             style={{ fontFamily: "var(--font-manrope)" }}
             className="font-extrabold text-sm tracking-widest uppercase"
@@ -45,7 +45,7 @@ export default function PublicLayout({
         </div>
 
         {/* BOTTOM ROW */}
-        <div className="px-8 sm:px-16 py-4 flex items-center justify-between">
+        <div className="px-8 sm:px-16 py-4 flex items-center justify-between gap-6">
           <div className="flex items-center gap-6">
             <a
               href="/privacy-policy"
